@@ -1,0 +1,9 @@
+// Portfolio: sample case studies (replace with your own) + filter chips + reviews
+const CASES=[
+ {t:"High-mileage sedan",img:"https://commons.wikimedia.org/wiki/Special:FilePath/1997_Toyota_Corolla_1.6L_front_6.13.19.jpg?width=960",fb:"images/art/sedan.svg",cat:"Used",score:48,warn:5,d:["8 years old","Petrol","160,000 km","No service history"],r:"Buyer asked for a mechanic inspection and negotiated the price down."},
+ {t:"Low-km “bargain”",img:"https://commons.wikimedia.org/wiki/Special:FilePath/Volkswagen_Golf_VI_1.4_TSI_hatchback_%282009%29.jpg?width=960",fb:"images/art/hatch.svg",cat:"Used",score:62,warn:3,d:["10 years old","Hatchback","40,000 km shown"],r:"Mileage was flagged as suspicious and records were checked before any deposit."},
+ {t:"Family SUV",img:"https://commons.wikimedia.org/wiki/Special:FilePath/2013_Toyota_RAV4_XLE_AWD_front_left.jpg?width=960",fb:"images/art/suv.svg",cat:"Good buy",score:92,warn:1,d:["3 years old","SUV","45,000 km","Full history"],r:"Bought confidently with a clear maintenance plan."}
+];
+const tone=s=>s>=80?"good":s>=55?"mid":"bad";
+document.getElementById("pfG").innerHTML=CASES.map(c=>`<article class="case2"><img src="${c.img}" alt="${c.t}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${c.fb}'"><div><div class="casehead"><h3>${c.t}</h3><span class="score2 ${tone(c.score)}">${c.score}/100</span></div><p class="evmeta">${c.d.join(", ")}</p><p class="evmeta">${c.warn} warning${c.warn>1?"s":""}</p><p>${c.r}</p></div></article>`).join("");
+document.getElementById("reviews").innerHTML=REVIEWS.map(r=>`<figure class="rev"><span class="stars" aria-label="${r.stars} out of 5">${"★".repeat(r.stars)}${"☆".repeat(5-r.stars)}</span><blockquote>${r.text}</blockquote><figcaption>${r.name}</figcaption></figure>`).join("")+(REVIEWS.some(r=>r.sample)?'<p class="revnote">Sample reviews</p>':"");

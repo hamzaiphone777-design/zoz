@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Car Checker | CARWISE</title><meta name="description" content="Check a car before you buy it, and learn what the specs mean."><meta property="og:title" content="Car Checker | CARWISE"><meta property="og:description" content="Check a car before you buy it, and learn what the specs mean."><meta property="og:type" content="website"><link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23e63946'/><text x='16' y='23' font-size='20' text-anchor='middle' fill='white'>C</text></svg>"><link rel="stylesheet" href="css/style.css"></head><body id="top">
+<header><a href="index.html" class="logo">CAR<span>WISE</span></a><button class="menu" aria-label="Menu" aria-expanded="false">☰</button><a class="btn sm bk" href="book.html">Book Service</a><nav><a href="index.html">Home</a><a href="book.html">Book Service</a><a href="cars.html">Cars</a><a href="checker.html">Car Checker</a><a href="blog.html">News &amp; Events</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></header>
+<div class="tabs"><a href="#check">Car Checker</a><a href="#learn">Car basics</a></div><div class="panel" id="check">
+<section class="banner"><h1>CAR <span>CHECKER</span></h1><p>Enter what you know about the car. The more you tell us, the better the feedback.</p></section>
+<section class="pad"><div class="checker">
+<form id="carForm">
+<label for="name">Car (pick from the list, needed for the price check)</label><input type="text" id="name" list="carlist" placeholder="e.g. Toyota Corolla 2.0 (2022)" autocomplete="off" style="width:100%;padding:11px;background:#101010;border:1px solid #333;color:#fff"><datalist id="carlist"></datalist>
+<label for="cond">Condition</label><select id="cond"><option value="new">New (0 km)</option><option value="used" selected>Used</option></select>
+<label for="fuel">Fuel type</label><select id="fuel"><option>Petrol</option><option>Diesel</option><option>Hybrid</option><option>Electric</option></select>
+<label for="year">Model year</label><input type="number" id="year" min="1990" max="2030" value="2021">
+<label for="km">Kilometers driven</label><input type="number" id="km" min="0" value="80000">
+<label for="owners">Number of previous owners</label><input type="number" id="owners" min="0" max="10" value="1">
+<fieldset><legend>PRICE CHECK (OPTIONAL)</legend><label>Price you are being offered (<span id="cur">EGP</span>)</label><input type="number" id="asked" min="0" placeholder="e.g. 750000"><label>Market price for this car (<span id="cur2">EGP</span>)</label><input type="number" id="ref" min="0" placeholder="Type the market price you found"><p id="found" class="muted" style="font-size:13px;margin-top:8px"></p><p style="margin-top:8px"><a id="plink" target="_blank" rel="noopener" href="https://eg.hatla2ee.com/en/car/used-prices" style="color:#e63946">🔎 Find this car's market price on Hatla2ee ↗</a><br><a id="glink" target="_blank" rel="noopener" href="https://www.google.com/search?q=used+car+prices+Egypt" style="color:#e63946">🔎 Or search it on Google ↗</a></p><p class="muted" style="font-size:13px;margin-top:8px">Not sure what to type? Open the link, look at 3–4 cars with the same model and year, and type the middle price. We compare it with your offer and tell you if it's good or bad.</p></fieldset>
+<fieldset id="used"><legend>USED CAR DETAILS</legend>
+<label class="chk"><input type="checkbox" id="history"><span>Full service history available</span></label>
+<label class="chk"><input type="checkbox" id="accident"><span>Has had an accident / repainted panels</span></label>
+<label class="chk"><input type="checkbox" id="lights"><span>Warning lights on the dashboard</span></label>
+<label class="chk"><input type="checkbox" id="leak"><span>Oil / fluid leaks</span></label>
+<label class="chk"><input type="checkbox" id="noise"><span>Strange engine / gearbox noises or smoke</span></label>
+<label class="chk"><input type="checkbox" id="rust"><span>Rust on body or underside</span></label>
+<label class="chk"><input type="checkbox" id="tires"><span>Tires worn or mismatched</span></label>
+<label class="chk"><input type="checkbox" id="odo"><span>Mileage seems too low for its age</span></label>
+</fieldset>
+<button class="btn" type="submit">GET FEEDBACK</button>
+</form>
+<div id="result"><p class="empty">Your result will appear here.</p></div>
+</div></section>
+<p style="text-align:center;padding:0 8% 50px"><a class="btn" href="book.html">Need work on your car? Book a visit</a></p>
+</div><div class="panel" id="learn">
+<section class="banner"><h1>CAR <span>BASICS</span></h1><p>Plain-language definitions of the numbers you see in car ads.</p></section>
+<section class="pad"><input id="search" type="search" placeholder="Search a term, e.g. horsepower, cc, turbo..."><div class="grid" id="glossary"></div></section>
+<section class="pad alt" id="differences"><h2>KEY <span>DIFFERENCES</span></h2>
+<div class="tbl"><table><tr><th>Type</th><th>Pros</th><th>Cons</th><th>Best for</th></tr>
+<tr><td>Petrol</td><td>Cheap to buy, smooth, quiet</td><td>Higher fuel use</td><td>City &amp; mixed driving</td></tr>
+<tr><td>Diesel</td><td>Strong torque, efficient on highways</td><td>Costlier maintenance, noisier</td><td>Long distances, towing</td></tr>
+<tr><td>Hybrid</td><td>Very low fuel use</td><td>Higher price, battery aging</td><td>Daily city commuting</td></tr>
+<tr><td>Electric</td><td>No fuel, instant power, low servicing</td><td>Charging needed, battery cost</td><td>Home charging owners</td></tr></table></div>
+<div class="tbl"><table><tr><th>Drivetrain</th><th>Meaning</th><th>Feel</th></tr>
+<tr><td>FWD</td><td>Front wheels drive the car</td><td>Economical, stable, common</td></tr>
+<tr><td>RWD</td><td>Rear wheels drive the car</td><td>Sporty, balanced handling</td></tr>
+<tr><td>AWD / 4x4</td><td>All wheels get power</td><td>Best grip on wet or rough roads</td></tr></table></div></section>
+</div>
+<footer class="sf"><div class="sf-top"><div class="sf-brand"><a href="index.html" class="logo">CAR<span>WISE</span></a><p>Mobile car repair and upgrades in Cairo. We come to you, with free tools to compare and check cars.</p><a class="btn sm" href="checker.html">Try the Car Checker</a></div><div><h4>Explore</h4><a href="book.html">Book Service</a><a href="cars.html">Cars</a><a href="cars.html#compare">Compare</a><a href="checker.html">Car Checker</a><a href="checker.html#learn">Learn</a></div><div><h4>Community</h4><a href="blog.html">Blog</a><a href="blog.html#events">Events</a><a href="blog.html#saved">Saved events</a><a href="about.html#portfolio">Portfolio</a><a href="contact.html">Contact</a></div><div><h4>Company</h4><a href="about.html">About</a><a href="contact.html#privacy">Privacy Policy</a><a href="contact.html#terms">Terms</a><a href="contact.html#credits">Photo credits</a></div></div><div class="sf-bottom"><p>© 2026 CARWISE. General guidance only. Always get a professional inspection before buying.</p><a class="totop" href="#top">↑ Back to top</a></div></footer><script src="js/cars-data.js"></script><script src="js/price-data.js"></script><script src="js/prices.js"></script><script src="js/script.js"></script><script src="js/pages.js"></script><script src="js/i18n.js"></script></body></html>
